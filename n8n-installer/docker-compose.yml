@@ -1,0 +1,24 @@
+version: '3.7'
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddy_config:/etc/caddy
+      - caddy_data:/data/caddy
+  n8n:
+    image: n8n-io/n8n
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./local-files:/files
+    env_file:
+      - ./.env
+volumes:
+  caddy_data:
+  n8n_data:
