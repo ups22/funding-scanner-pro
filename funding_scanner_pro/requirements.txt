@@ -1,0 +1,5 @@
+ccxt
+pandas
+python-dotenv
+google-generativeai
+paho-mqtt
